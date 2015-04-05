@@ -10,10 +10,12 @@ And that's everything !
 
 
 # Workflow
-Please this the workflow page
+Please this the workflow page : todo
+
 
 # Getting stated
 ## Configuration file
+The JSON configuration file is used to define elements that would usually not needs a recompilation of the server to be changed. Almost every element loaded from the file can be retrieve with the "Configuration" singleton object.
 
 ## Classes to create
 The only class you'll need to create is a FrontController. A front controller, which already extends the HttpServlet class, will handle every HTTP request send to the server. Be careful, after the initialization phase everything must be thread safe. 
