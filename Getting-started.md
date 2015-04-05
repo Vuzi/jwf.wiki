@@ -22,11 +22,12 @@ Your class must extends the abstract class AFrontController from the package _fr
 
 You'll need to override at least tree function to make everything works:
 
-* **getRootDirectory **: This methods is used by the server to know where to find the configuration file and the main "WEB-INF" directory used by tomcat.
+* **getRootDirectory**: This methods is used by the server to know where to find the configuration file and the main "WEB-INF" directory used by tomcat.
 * **initRenderers** : This methods initializes the renderers used by the server. Those renderers should be added to the main renderer. By now only a JSON (RendererJSON) and Velocity renderer (RendererVelocity) are provided.
 
 Your method will usually looks like this :
-`
+
+```
 	@Override
 	protected void initRenderers() {
 		// -- JSON renderer --
@@ -38,4 +39,21 @@ Your method will usually looks like this :
 		// -- Default type : JSON --
 		renderer.setDefaultType("json");
 	}
-`
+```
+
+* **initRewriterRules** : This method is used by the server to know all the endpoints of your server, and which action is linked to which endpoint. All the rewrite rules must be added to the rewriter engine. You'll certainly want to use the "Configuration.URIroot" value to match the start of your site's URI.
+
+Your method will usually looks like this :
+
+```
+	@Override
+	protected void initRewriterRules() {
+		// Login
+		rewriter.addRule(new RewriteRule(Configuration.URIroot + "/api/login/?$", "GET|POST", "fr.vuzi.fileexplorer.api.action.ActionLogin"));
+		
+		// Logout
+		rewriter.addRule(new RewriteRule(Configuration.URIroot + "/api/logout/?$", "GET|POST", "fr.vuzi.fileexplorer.api.action.ActionLogout"));
+		
+		// [...]
+	}
+```
