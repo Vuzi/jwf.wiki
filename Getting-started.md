@@ -10,7 +10,7 @@ And that's everything !
 
 
 # Workflow
-Please this the workflow page : todo
+Please this the workflow page : https://github.com/Vuzi/jwf/wiki/Workflow
 
 
 # Getting stated
