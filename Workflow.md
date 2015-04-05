@@ -18,5 +18,7 @@ The main renderer will next retreive the renderer to use to display the action's
 Then, the dispatcher is ask to instantiate and dispatch the action. The default dispatcher use a pool of threads, but in any case the action will be proceed and the result stored in the context.
 
 ## Renderer #2
-Finally, the marenderer call the selected renderer 
+Finally, the main renderer call the selected renderer and render the page. Note that some renderer, like the Velocity render will call multiple times the dispatcher because the'll need to render other actions to generate the final page
+
+And voila !
 
